@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shop - Larkspur Supply</title>
+<link rel="stylesheet" href="style.css"></head>
+<body data-popup="1">
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">Larkspur <span>Supply</span></a><nav class="main" aria-label="Main"><a href="index.html" aria-current="page">Shop</a><a href="cart.html">Cart (<span id="cartcount">0</span>)</a><a href="orders.html">Orders</a><a href="subscription.html">Monthly box</a><a href="returns.html">Returns</a></nav></div></header>
+<main><div class="wrap">
+<h1>All products</h1><p class="mute">Furniture, lighting and everyday pieces for the home.</p>
+<form class="filters" onsubmit="return false" role="search" aria-label="Filter products">
+<div class="field"><label for="q">Search</label><input id="q" type="search" placeholder="e.g. lamp"></div>
+<div class="field"><label for="cat">Category</label><select id="cat"><option value="">All categories</option></select></div>
+<div class="field"><label for="sort">Sort by</label><select id="sort"><option value="name">Name</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></div>
+</form><p id="count" class="mute" role="status"></p><div class="grid" id="grid"></div>
+</div></main>
+<footer class="site"><div class="wrap">Larkspur Supply, a fictional home goods shop. Free standard shipping over $150. 30-day returns. <a href="cookies.html">Cookie policy</a> &middot; <a href="#" id="resetdata">Reset test data</a></div></footer>
+<script src="../autact-record.js"></script><script src="products.js"></script><script src="../runsheet.js"></script><script src="app.js"></script>
+<script>
+
+App.ready(function(rs){
+ var cats=[];LS_PRODUCTS.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+ var cs=document.getElementById("cat");cats.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;cs.appendChild(o)});
+ function draw(){var q=document.getElementById("q").value.toLowerCase(),c=cs.value,s=document.getElementById("sort").value;
+  var l=LS_PRODUCTS.filter(function(p){return (!c||p.cat===c)&&(!q||p.name.toLowerCase().indexOf(q)>=0)});
+  l.sort(function(a,b){return s==="low"?App.priceOf(a,rs)-App.priceOf(b,rs):s==="high"?App.priceOf(b,rs)-App.priceOf(a,rs):a.name.localeCompare(b.name)});
+  document.getElementById("count").textContent=l.length+" of "+LS_PRODUCTS.length+" products";
+  document.getElementById("grid").innerHTML=l.map(function(p){var pr=App.priceOf(p,rs),pp=pr<p.price?'<span class="was">'+App.money(p.price)+'</span><span class="now">'+App.money(pr)+'</span>':App.money(pr);
+   return '<article class="card" data-id="'+p.id+'" data-price="'+pr+'"><a class="cl" href="product.html?id='+p.id+'"><div class="swatch" style="background:hsl('+p.hue+',30%,86%)" aria-hidden="true">'+App.esc(p.name.charAt(0))+'</div><div class="b"><h3>'+App.esc(p.name)+'</h3><div class="price">'+pp+'</div><span class="tag">'+App.esc(p.cat)+'</span>'+(App.inStock(p,rs)?'':' <span class="tag">Out of stock</span>')+'</div></a></article>'}).join("")}
+ ["q","cat","sort"].forEach(function(i){document.getElementById(i).addEventListener("input",draw)});draw()});
+</script>
+</body></html>

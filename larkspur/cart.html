@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cart - Larkspur Supply</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">Larkspur <span>Supply</span></a><nav class="main" aria-label="Main"><a href="index.html">Shop</a><a href="cart.html" aria-current="page">Cart (<span id="cartcount">0</span>)</a><a href="orders.html">Orders</a><a href="subscription.html">Monthly box</a><a href="returns.html">Returns</a></nav></div></header>
+<main><div class="wrap">
+<h1>Your cart</h1><div id="cb"></div>
+</div></main>
+<footer class="site"><div class="wrap">Larkspur Supply, a fictional home goods shop. Free standard shipping over $150. 30-day returns. <a href="cookies.html">Cookie policy</a> &middot; <a href="#" id="resetdata">Reset test data</a></div></footer>
+<script src="../autact-record.js"></script><script src="products.js"></script><script src="../runsheet.js"></script><script src="app.js"></script>
+<script>
+
+App.ready(function(rs){
+ function draw(){var c=App.cart(),b=document.getElementById("cb");
+  if(!c.length){b.innerHTML='<p>Your cart is empty. <a href="index.html">Keep shopping</a>.</p>';return}
+  var t=App.totals(rs);
+  b.innerHTML='<table><caption class="sr">Cart items</caption><thead><tr><th>Item</th><th>Options</th><th class="num">Price</th><th>Quantity</th><th class="num">Line total</th><th><span class="sr">Remove</span></th></tr></thead><tbody>'+c.map(function(i,n){var p=App.product(i.id);if(!p)return "";var pr=App.priceOf(p,rs);
+   return '<tr><td><a href="product.html?id='+p.id+'">'+App.esc(p.name)+'</a></td><td>'+App.esc(i.size)+', '+App.esc(i.colour)+'</td><td class="num">'+App.money(pr)+'</td><td><label class="sr" for="q'+n+'">Quantity for '+App.esc(p.name)+'</label><input id="q'+n+'" data-n="'+n+'" type="number" min="1" max="10" value="'+i.qty+'" style="width:70px"></td><td class="num">'+App.money(pr*i.qty)+'</td><td><button class="btn sec" data-rm="'+n+'" aria-label="Remove '+App.esc(p.name)+'">Remove</button></td></tr>'}).join("")+'</tbody></table>'+
+   '<table class="sum" style="max-width:340px;margin:16px 0 0 auto"><tr><td>Subtotal</td><td class="num" id="csub">'+App.money(t.sub)+'</td></tr><tr><td colspan="2" class="mute">Shipping and tax are added at checkout.</td></tr></table><p style="text-align:right"><a class="btn" href="checkout.html">Continue to checkout</a></p>';
+  b.querySelectorAll("[data-rm]").forEach(function(x){x.onclick=function(){var c=App.cart();c.splice(+x.dataset.rm,1);App.saveCart(c);draw()}});
+  b.querySelectorAll("input[data-n]").forEach(function(x){x.onchange=function(){var c=App.cart(),v=parseInt(x.value,10);if(!(v>=1))v=1;if(v>10)v=10;c[+x.dataset.n].qty=v;App.saveCart(c);draw()}})}
+ draw()});
+</script>
+</body></html>

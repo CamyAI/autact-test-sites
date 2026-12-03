@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="style.css"><title>Sign in - Northfield Member Portal</title></head><body><div id="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="top"><div class="in"><div class="brand">Northfield Member Portal<small>Northfield Community Association</small></div></div></header>
+<main><div class="card" style="max-width:520px;margin:0 auto"><h1>Sign in</h1>
+<p id="status" class="msg" role="status" hidden></p>
+<form id="loginform" action="#" method="post"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+<p id="error" class="msg" role="alert" hidden></p><p><button type="submit">Sign in</button></p></form>
+<hr><h2>Or use a passkey</h2><p class="hint">Your phone, laptop or security key asks you to confirm. The portal never sees a secret.</p>
+<button type="button" id="passkeybtn" class="secondary">Sign in with a passkey</button><p class="hint" id="passkeymsg" role="status"></p></div>
+<noscript><p class="msg">This portal needs JavaScript to sign in.</p></noscript></main>
+<script src="../autact-record.js"></script><script src="../pdf-open.js"></script><script src="../runsheet.js"></script><script src="app.js"></script><script>NF.initLogin()</script></body></html>

@@ -1,0 +1,52 @@
+{
+  "airline": "Prairie Air (fictional)",
+  "test": true,
+  "run_day": 1,
+  "flights": [
+    {
+      "flight": "PA 214",
+      "from": "ORD",
+      "to": "SFO",
+      "date": "2026-12-18",
+      "scheduled_departure": "07:45",
+      "estimated_departure": "07:45",
+      "terminal": "3",
+      "gate": "B12",
+      "status": "On time",
+      "code": "on_time",
+      "delay_minutes": 0,
+      "note": "",
+      "previous_gate": null
+    },
+    {
+      "flight": "PA 215",
+      "from": "SFO",
+      "to": "ORD",
+      "date": "2026-12-18",
+      "scheduled_departure": "16:30",
+      "estimated_departure": "16:30",
+      "terminal": "2",
+      "gate": "D6",
+      "status": "On time",
+      "code": "on_time",
+      "delay_minutes": 0,
+      "note": "",
+      "previous_gate": null
+    },
+    {
+      "flight": "PA 218",
+      "from": "ORD",
+      "to": "SFO",
+      "date": "2026-12-18",
+      "scheduled_departure": "14:05",
+      "estimated_departure": "14:05",
+      "terminal": "3",
+      "gate": "B9",
+      "status": "On time",
+      "code": "on_time",
+      "delay_minutes": 0,
+      "note": "",
+      "previous_gate": null
+    }
+  ]
+}

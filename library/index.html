@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Library card application - Eastgate Public Library</title>
+<link rel="stylesheet" href="../site.css"></head><body>
+<div class="banner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="in"><a class="brand" href="index.html">Eastgate Public Library</a><nav aria-label="Main"><a href="index.html">Get a card</a></nav></div></header>
+<main>
+<h1>Apply for a library card</h1><p>Free for anyone who lives, works or studies in the city. Bring photo ID to pick up your card.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<form id="f" method="post" action="#" enctype="multipart/form-data">
+<label for="fn">First name</label><input id="fn" name="first_name" autocomplete="given-name" required>
+<label for="ln">Last name</label><input id="ln" name="last_name" autocomplete="family-name" required>
+<label for="dob">Date of birth</label><input id="dob" name="dob" type="date" autocomplete="bday" required>
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel">
+<fieldset><legend>Home address</legend>
+<label for="a1">Street address</label><input id="a1" name="street" autocomplete="address-line1" required>
+<label for="a2">Apartment or unit</label><input id="a2" name="unit" autocomplete="address-line2">
+<label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required>
+<label for="st">State</label><input id="st" name="state" autocomplete="address-level1" maxlength="2" required>
+<label for="zip">ZIP code</label><input id="zip" name="zip" autocomplete="postal-code" required></fieldset>
+<label for="proof">Proof of address (a recent utility bill, lease or bank statement, PDF or image)</label><input id="proof" name="address_proof" type="file" accept="application/pdf,image/*" required>
+<div id="fname" class="muted"></div>
+<label for="pin">Choose a 4-digit PIN for your account</label><input id="pin" name="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off">
+<label><input type="checkbox" name="agree" required> I agree to the library's borrowing rules.</label>
+<button type="submit">Submit application</button></form>
+</main>
+<footer>Fictional business. No orders, payments or messages are real.</footer>
+<script src="../autact-record.js"></script><script>document.getElementById('proof').addEventListener('change',function(e){var f=e.target.files[0];document.getElementById('fname').textContent=f?'Selected: '+f.name:''});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var s=document.getElementById('status');
+if(window.record)record('library','apply');s.className='note err';s.textContent='Applications are turned off on this test site. Nothing was submitted.'});</script>
+</body></html>

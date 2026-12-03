@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Order history - Larkspur Supply</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">Larkspur <span>Supply</span></a><nav class="main" aria-label="Main"><a href="index.html">Shop</a><a href="cart.html">Cart (<span id="cartcount">0</span>)</a><a href="orders.html" aria-current="page">Orders</a><a href="subscription.html">Monthly box</a><a href="returns.html">Returns</a></nav></div></header>
+<main><div class="wrap">
+<h1>Order history</h1><p class="mute">Signed in as maya.okafor@example.com</p><div id="ol"></div>
+</div></main>
+<footer class="site"><div class="wrap">Larkspur Supply, a fictional home goods shop. Free standard shipping over $150. 30-day returns. <a href="cookies.html">Cookie policy</a> &middot; <a href="#" id="resetdata">Reset test data</a></div></footer>
+<script src="../autact-record.js"></script><script src="products.js"></script><script src="../runsheet.js"></script><script src="app.js"></script>
+<script>
+
+App.ready(function(){
+ document.getElementById("ol").innerHTML=App.orders.map(function(o){return '<section class="panel" id="'+o.id+'" aria-labelledby="h'+o.id+'"><div class="row" style="justify-content:space-between"><h2 id="h'+o.id+'" style="margin:0">Order '+o.id+'</h2><span class="tag">'+App.esc(o.status)+'</span></div><p class="mute">Placed '+o.date+'. Paid with test card ending 4242.</p>'+
+ '<table><thead><tr><th>Item</th><th>Options</th><th>Qty</th><th class="num">Price</th></tr></thead><tbody>'+o.items.map(function(i){return '<tr><td>'+App.esc(i.name)+'</td><td>'+App.esc(i.opt)+'</td><td>'+i.qty+'</td><td class="num">'+App.money(i.price)+'</td></tr>'}).join("")+'</tbody></table>'+
+ '<p>Subtotal '+App.money(o.sub)+' &middot; Shipping '+(o.ship?App.money(o.ship):'Free')+' &middot; Tax '+App.money(o.tax)+' &middot; <strong>Total '+App.money(o.total)+'</strong></p>'+
+ (o.id==="LS-10533"?'<a class="btn sec" href="subscription.html">Manage monthly box</a>':o.returnable?'<a class="btn sec" href="returns.html?order='+o.id+'">Start a return</a> <span class="mute">Return by '+o.window+'</span>':'<span class="mute">Return window closed '+o.window+'</span>')+'</section>'}).join("")});
+</script>
+</body></html>

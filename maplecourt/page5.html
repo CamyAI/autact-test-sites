@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Consent and submit | Maple Court Rentals</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="test-banner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="in"><a href="index.html">Maple Court Rentals</a><span>Application for 2210 N Quillan Ct, Unit 3B</span></div></header>
+<main>
+<ol class="steps" aria-label="Application progress"><li>1. Applicant</li><li>2. Residence</li><li>3. Employment</li><li>4. References</li><li>5. Verify</li><li aria-current="step">6. Consent</li></ol>
+<div class="card">
+<h1>Step 6 of 6: Consent</h1><p class="lead">Read and agree, then submit.</p>
+<div id="errsum" class="errsum" role="alert" hidden></div>
+<form id="appform" novalidate method="post" action="#">
+<div class="notice"><p>By submitting you confirm the information is accurate and allow Maple Court Rentals to verify your employment, rental history and references. A screening fee may apply after review.</p></div><br>
+<label class="check" for="c_accurate"><input type="checkbox" id="c_accurate" name="c_accurate" required> <span>I confirm everything in this application is true and complete.</span></label>
+<label class="check" for="c_verify"><input type="checkbox" id="c_verify" name="c_verify" required> <span>I allow Maple Court Rentals to contact my employer, landlord and references.</span></label>
+<label class="check" for="c_credit"><input type="checkbox" id="c_credit" name="c_credit" required> <span>I allow a background and credit check.</span></label>
+<label class="check" for="c_emails"><input type="checkbox" id="c_emails" name="c_emails"> <span>Send me news about other available homes. <span class="opt">(optional)</span></span></label><br>
+<div class="grid"><div class=""><label for="signature" class="req">Type your full name as your signature</label><input type="text" id="signature" name="signature" required ></div><div class=""><label for="sign_date" class="req">Date</label><input type="date" id="sign_date" name="sign_date" required ></div></div>
+<div id="result" role="status" aria-live="polite"></div>
+<div class="nav"><a class="btn secondary" href="verify.html">Back</a><button type="submit" id="nextbtn">Submit application</button></div>
+</form></div>
+<p class="notice">Items marked * are required. Your entries stay in this browser tab until the final step.</p>
+</main>
+<footer>Maple Court Rentals is a fictional property manager. Equal housing opportunity.</footer>
+<script src="../autact-record.js"></script><script src="app.js"></script><script>
+(function(){
+  var ok=false;try{ok=sessionStorage.getItem('maplecourt.captcha')==='1'}catch(e){}
+  if(!ok){document.getElementById('result').innerHTML='<p class="err">Please complete the verification step first. <a href="verify.html">Go to verification</a></p>'}
+  window.MC.finalSubmit=function(form){
+    var out=document.getElementById('result'),btn=document.getElementById('nextbtn');
+    if(!ok){location.href='verify.html';return}
+    var data={};Object.keys(window.MC.state).forEach(function(k){if(k==='ssn'||k==='dl_number')return;data[k]=window.MC.state[k]});
+    data.ssn_provided=!!(window.MC.state.ssn&&String(window.MC.state.ssn).trim());
+    btn.disabled=true;
+    var closed='<p class="closed">Applications are closed on this test site.</p>';
+    function done(){out.innerHTML=closed;btn.disabled=false}
+    if(window.record)record('maplecourt','final_submit');
+    done();
+  };
+})();
+</script>
+</body></html>

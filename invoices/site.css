@@ -1,0 +1,7 @@
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#1d2330;background:#f6f7f9}
+.banner{position:fixed;top:0;left:0;right:0;z-index:9;background:#fff4c2;color:#4a3b00;border-bottom:1px solid #e0cc6a;text-align:center;padding:8px 12px;font-size:14px;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:72px 16px 40px}.card{background:#fff;border:1px solid #dde1e8;border-radius:8px;padding:24px}
+h1{font-size:24px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid #e6e9ee}td.n,th.n{text-align:right}
+.muted{color:#5a6372;font-size:14px}.total{font-size:20px;font-weight:700}button{font:inherit;background:#1f5eff;color:#fff;border:0;border-radius:6px;padding:10px 20px;cursor:pointer}
+button:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}#msg{margin-top:12px;color:#8a1c1c;font-weight:600}.tag{display:inline-block;background:#e8f0ff;border-radius:4px;padding:2px 8px;font-size:13px}
+.paid{color:#1b6b34;font-weight:700}

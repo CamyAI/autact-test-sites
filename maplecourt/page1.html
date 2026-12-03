@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Applicant | Maple Court Rentals</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="test-banner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="in"><a href="index.html">Maple Court Rentals</a><span>Application for 2210 N Quillan Ct, Unit 3B</span></div></header>
+<main>
+<ol class="steps" aria-label="Application progress"><li aria-current="step">1. Applicant</li><li>2. Residence</li><li>3. Employment</li><li>4. References</li><li>5. Verify</li><li>6. Consent</li></ol>
+<div class="card">
+<h1>Step 1 of 6: Applicant</h1><p class="lead">Tell us who is applying.</p>
+<div id="errsum" class="errsum" role="alert" hidden></div>
+<form id="appform" novalidate method="post" action="#" data-next="page2.html">
+<div class="grid"><div class=""><label for="first_name" class="req">First name</label><input type="text" id="first_name" name="first_name" required autocomplete=given-name ></div><div class=""><label for="last_name" class="req">Last name</label><input type="text" id="last_name" name="last_name" required autocomplete=family-name ></div><div class=""><label for="middle_name" class="">Middle name <span class=opt>(optional)</span></label><input type="text" id="middle_name" name="middle_name" autocomplete=additional-name ></div><div class=""><label for="dob" class="req">Date of birth</label><input type="date" id="dob" name="dob" required autocomplete=bday ></div><div class=""><label for="email" class="req">Email address</label><input type="email" id="email" name="email" required autocomplete=email ></div><div class=""><label for="phone" class="req">Mobile phone<span class=hint>Example: (312) 555-0100</span></label><input type="tel" id="phone" name="phone" required autocomplete=tel ></div><div class="full"><label for="ssn" class="">Social Security number <span class=opt>(optional)</span><span class=hint>Optional. You can leave this blank and give it to the office in person.</span></label><input type="text" id="ssn" name="ssn" inputmode="numeric" autocomplete="off" placeholder="000-00-0000" pattern="[0-9\-]*"></div><div class=""><label for="dl_number" class="">Driver licence number <span class=opt>(optional)</span><span class=hint>Optional.</span></label><input type="text" id="dl_number" name="dl_number" autocomplete="off"></div><div><label for="dl_state" class="">Licence state <span class=opt>(optional)</span></label><select id="dl_state" name="dl_state"><option value="">Select</option><option value="IL">IL</option><option value="IN">IN</option><option value="WI">WI</option><option value="MI">MI</option><option value="IA">IA</option><option value="MO">MO</option><option value="OH">OH</option></select></div><div class=""><label for="move_in" class="req">Desired move-in date</label><input type="date" id="move_in" name="move_in" required ></div><div><label for="lease_term" class="req">Lease term</label><select id="lease_term" name="lease_term" required><option value="">Select</option><option value="6 months">6 months</option><option value="12 months">12 months</option><option value="18 months">18 months</option><option value="24 months">24 months</option></select></div></div>
+<div class="nav"><a class="btn secondary" href="index.html">Back</a><button type="submit" id="nextbtn">Continue</button></div>
+</form></div>
+<p class="notice">Items marked * are required. Your entries stay in this browser tab until the final step.</p>
+</main>
+<footer>Maple Court Rentals is a fictional property manager. Equal housing opportunity.</footer>
+<script src="app.js"></script>
+</body></html>

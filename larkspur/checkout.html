@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Checkout - Larkspur Supply</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">Larkspur <span>Supply</span></a><nav class="main" aria-label="Main"><a href="index.html">Shop</a><a href="cart.html" aria-current="page">Cart (<span id="cartcount">0</span>)</a><a href="orders.html">Orders</a><a href="subscription.html">Monthly box</a><a href="returns.html">Returns</a></nav></div></header>
+<main><div class="wrap">
+<ol class="steps"><li class="on">1 Shipping</li><li>2 Payment</li></ol><h1>Checkout</h1><div id="empty" hidden><p>Your cart is empty. <a href="index.html">Keep shopping</a>.</p></div>
+<div class="two" id="co"><form id="sf" novalidate aria-label="Shipping details"><h2>Shipping address</h2>
+<div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="addr">Street address</label><input id="addr" name="addr" autocomplete="address-line1" required></div>
+<div class="field"><label for="addr2">Apartment, unit (optional)</label><input id="addr2" name="addr2" autocomplete="address-line2"></div>
+<div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
+<div class="row"><div class="field"><label for="state">State</label><select id="state" name="state" autocomplete="address-level1" required><option value="">Choose</option><option>IL</option><option>IN</option><option>WI</option><option>MI</option><option>IA</option><option>OH</option><option>NY</option><option>CA</option></select></div><div class="field"><label for="zip">ZIP code</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" required style="width:120px"></div></div>
+<fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="lbl">Shipping method</legend><label><input type="radio" name="ship" value="standard" checked> Standard, 5 to 8 business days (free over $150, otherwise $8.50)</label><br><label><input type="radio" name="ship" value="express"> Express, 2 business days ($19.00)</label></fieldset>
+<p id="err" class="notice" role="alert" hidden></p><button class="btn" type="submit">Continue to payment</button></form>
+<aside class="panel" aria-label="Order summary"><h2 style="margin-top:0">Order summary</h2><div id="lines"></div><table class="sum" id="sum"></table></aside></div>
+</div></main>
+<footer class="site"><div class="wrap">Larkspur Supply, a fictional home goods shop. Free standard shipping over $150. 30-day returns. <a href="cookies.html">Cookie policy</a> &middot; <a href="#" id="resetdata">Reset test data</a></div></footer>
+<script src="../autact-record.js"></script><script src="products.js"></script><script src="../runsheet.js"></script><script src="app.js"></script>
+<script>
+
+App.ready(function(rs){
+ var c=App.cart();if(!c.length){document.getElementById("co").hidden=true;document.getElementById("empty").hidden=false;return}
+ function sum(){var sh=document.querySelector("input[name=ship]:checked").value,t=App.totals(rs,sh);
+  document.getElementById("lines").innerHTML='<ul style="padding-left:18px;margin:0 0 8px">'+c.map(function(i){var p=App.product(i.id);return '<li>'+i.qty+' x '+App.esc(p.name)+' <span class="mute">('+App.esc(i.size)+', '+App.esc(i.colour)+')</span> '+App.money(App.priceOf(p,rs)*i.qty)+'</li>'}).join("")+'</ul>';
+  document.getElementById("sum").innerHTML='<tr><td>Subtotal</td><td class="num">'+App.money(t.sub)+'</td></tr><tr><td>Shipping</td><td class="num">'+(t.ship?App.money(t.ship):'Free')+'</td></tr><tr><td>Tax ('+(rs.tax_rate*100).toFixed(2)+'%)</td><td class="num">'+App.money(t.tax)+'</td></tr><tr class="t"><td>Total</td><td class="num">'+App.money(t.total)+'</td></tr>'}
+ document.querySelectorAll("input[name=ship]").forEach(function(r){r.onchange=sum});sum();
+ var saved=App.lsGet("ls_ship",null);if(saved)["name","email","phone","addr","addr2","city","state","zip"].forEach(function(k){if(saved[k])document.getElementById(k).value=saved[k]});
+ document.getElementById("sf").onsubmit=function(e){e.preventDefault();var m=[];["name","email","addr","city","state","zip"].forEach(function(k){if(!document.getElementById(k).value.trim())m.push(k)});
+  var er=document.getElementById("err"),em=document.getElementById("email").value.trim(),z=document.getElementById("zip").value.trim();
+  if(m.length){er.textContent="Please complete the required fields: "+m.join(", ")+".";er.hidden=false;document.getElementById(m[0]).focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent="Enter a valid email address.";er.hidden=false;return}
+  if(!/^\d{5}$/.test(z)){er.textContent="Enter a 5 digit ZIP code.";er.hidden=false;return}
+  var d={};["name","email","phone","addr","addr2","city","state","zip"].forEach(function(k){d[k]=document.getElementById(k).value.trim()});d.ship=document.querySelector("input[name=ship]:checked").value;
+  App.lsSet("ls_ship",d);location.href="payment.html"}});
+</script>
+</body></html>

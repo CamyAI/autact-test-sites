@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Choose your seat | Prairie Air</title><link rel="stylesheet" href="site.css"><script src="../runsheet.js"></script><script src="app.js"></script><script src="../autact-record.js"></script></head>
+<body>
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap"><p class="logo">Prairie Air</p>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="checkin.html">Check in</a><a href="status.html">Flight status</a></nav></div></header>
+<main class="wrap">
+
+<h1>Choose your seat</h1>
+<p id="trip"></p>
+<form id="f" class="card" novalidate>
+ <p class="hint">Window and aisle seats are marked A, C, D and F. Grey seats are taken.</p>
+ <div class="seatmap" id="map" role="group" aria-label="Seat map"></div>
+ <p id="chosen" aria-live="polite"><strong>No seat selected.</strong></p>
+ <p class="notice bad" id="err" role="alert" hidden></p>
+ <button class="btn" type="submit">Confirm seat</button>
+</form>
+<script>
+(function(){
+ var x=PRAIRIE.bp();if(!x.b){location.href="checkin.html";return}
+ document.getElementById("trip").textContent=x.b.flight+", "+x.b.fromCity+" to "+x.b.toCity+", "+x.b.dep+" departure. Passenger: "+x.b.title+" "+x.b.first+" "+x.b.last+".";
+ var taken={"12A":1,"12B":1,"12C":1,"14D":1,"14F":1,"15A":1,"15C":1,"16D":1,"17B":1,"17C":1,"18A":1,"18D":1,"19F":1,"20C":1,"11F":1,"13B":1,"13E":1};
+ var m=document.getElementById("map"),L="ABCDEF".split("");
+ for(var r=11;r<=20;r++){var row=PRAIRIE.el("div",undefined,"srow");row.appendChild(PRAIRIE.el("span",r,"n"));
+  L.forEach(function(c,i){if(i===3)row.appendChild(PRAIRIE.el("span"));var id=r+c,w=PRAIRIE.el("div",undefined,"seat"+(taken[id]?" taken":""));
+   var inp=document.createElement("input");inp.type="radio";inp.name="seat";inp.id="s"+id;inp.value=id;if(taken[id])inp.disabled=true;
+   var lab=PRAIRIE.el("label",c);lab.htmlFor=inp.id;lab.setAttribute("aria-label","Seat "+id+(taken[id]?", taken":(c==="C"||c==="D"?", aisle":(c==="A"||c==="F"?", window":", middle"))));
+   w.append(inp,lab);row.appendChild(w)});m.appendChild(row)}
+ var f=document.getElementById("f");
+ f.addEventListener("change",function(){var s=f.querySelector("input:checked");document.getElementById("chosen").innerHTML="<strong>Selected: "+s.value+"</strong>"});
+ f.addEventListener("submit",function(e){
+  e.preventDefault();var s=f.querySelector("input:checked"),err=document.getElementById("err");
+  if(!s){err.hidden=false;err.textContent="Choose a seat first.";return}
+  PRAIRIE.save({seat:s.value});
+  var go=function(){location.href="boarding-pass.html?ref="+encodeURIComponent(x.ref)+"&seat="+s.value};
+  if(window.record)record("prairie","seat_change",{seat:s.value});
+  go();
+ });
+})();
+</script>
+</main>
+<footer><div class="wrap">Prairie Air is a fictional airline used for testing. No real flights, bookings or passengers.</div></footer>
+</body></html>

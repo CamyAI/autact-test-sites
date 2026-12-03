@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Employment and income | Maple Court Rentals</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="test-banner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="in"><a href="index.html">Maple Court Rentals</a><span>Application for 2210 N Quillan Ct, Unit 3B</span></div></header>
+<main>
+<ol class="steps" aria-label="Application progress"><li>1. Applicant</li><li>2. Residence</li><li aria-current="step">3. Employment</li><li>4. References</li><li>5. Verify</li><li>6. Consent</li></ol>
+<div class="card">
+<h1>Step 3 of 6: Employment and income</h1><p class="lead">Two recent pay stubs are required.</p>
+<div id="errsum" class="errsum" role="alert" hidden></div>
+<form id="appform" novalidate method="post" action="#" data-next="page4.html">
+<div class="grid"><div class=""><label for="employer" class="req">Current employer</label><input type="text" id="employer" name="employer" required ></div><div class=""><label for="job_title" class="req">Job title</label><input type="text" id="job_title" name="job_title" required ></div><div class=""><label for="emp_start" class="req">Start date</label><input type="date" id="emp_start" name="emp_start" required ></div><div><label for="emp_type" class="req">Employment type</label><select id="emp_type" name="emp_type" required><option value="">Select</option><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Contract">Contract</option><option value="Self-employed">Self-employed</option></select></div><div class=""><label for="supervisor" class="">Supervisor name <span class=opt>(optional)</span></label><input type="text" id="supervisor" name="supervisor" ></div><div class=""><label for="sup_phone" class="">Supervisor phone <span class=opt>(optional)</span><span class=hint>Example: (312) 555-0100</span></label><input type="tel" id="sup_phone" name="sup_phone" ></div><div class=""><label for="income" class="req">Gross annual income</label><input type="number" id="income" name="income" required min="0" step="1"></div><div class=""><label for="other_income" class="">Other monthly income <span class=opt>(optional)</span></label><input type="number" id="other_income" name="other_income" min="0" step="1"></div></div><h2>Income documents</h2><div class="grid"><div class="full"><label for="paystub1" class="req">Pay stub 1 (most recent)<span class="hint">PDF or image, up to 10 MB</span></label><input type="file" id="paystub1" name="paystub1" accept=".pdf,.png,.jpg,.jpeg" required><div class="fname" id="paystub1-name" aria-live="polite">No file chosen. The file stays in your browser; only its name is kept.</div></div><div class="full"><label for="paystub2" class="req">Pay stub 2 (previous period)<span class="hint">PDF or image, up to 10 MB</span></label><input type="file" id="paystub2" name="paystub2" accept=".pdf,.png,.jpg,.jpeg" required><div class="fname" id="paystub2-name" aria-live="polite">No file chosen. The file stays in your browser; only its name is kept.</div></div></div>
+<div class="nav"><a class="btn secondary" href="page2.html">Back</a><button type="submit" id="nextbtn">Continue</button></div>
+</form></div>
+<p class="notice">Items marked * are required. Your entries stay in this browser tab until the final step.</p>
+</main>
+<footer>Maple Court Rentals is a fictional property manager. Equal housing opportunity.</footer>
+<script src="app.js"></script>
+</body></html>

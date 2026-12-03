@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Boarding pass (print) | Prairie Air</title><link rel="stylesheet" href="site.css"><script src="../runsheet.js"></script><script src="app.js"></script></head>
+<body>
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap"><p class="logo">Prairie Air</p>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="checkin.html">Check in</a><a href="status.html">Flight status</a></nav></div></header>
+<main class="wrap">
+
+<p class="noprint"><button class="btn" onclick="window.print()">Print or save as PDF</button> <a class="btn secondary" href="boarding-pass.html">Back to boarding pass</a></p>
+<div class="pass" id="pass"></div>
+<p class="hint" style="text-align:center">Arrive at the gate 40 minutes before departure. Gate closes 15 minutes before departure. This is a test document with no value.</p>
+<script>
+(function(){
+ var x=PRAIRIE.bp();if(!x.b){location.href="checkin.html";return}
+ PRAIRIE.runsheet().then(function(rs){
+  var s=PRAIRIE.status(rs,x.b),b=x.b,p=document.getElementById("pass");
+  var f=function(l,v,big){return "<div><small>"+l+"</small>"+(big?"<span class=big>"+v+"</span>":"<strong>"+v+"</strong>")+"</div>"};
+  p.innerHTML="<div class=top><span>Prairie Air Boarding Pass</span><span>"+b.flight+"</span></div><div class=body>"+
+   f("From",b.from+" "+b.fromCity)+f("To",b.to+" "+b.toCity)+f("Seat",x.seat,1)+
+   f("Passenger",(b.last+"/"+b.first+" "+b.title).toUpperCase())+f("Date",rs.flight_date)+f("Booking",x.ref)+
+   f("Departs",s.estimated_departure)+f("Gate",s.gate)+f("Terminal",b.terminal)+f("Group / Seq",b.group+" / "+b.seq)+f("Checked bags",String((PRAIRIE.ctx().bags!==undefined)?PRAIRIE.ctx().bags:b.bag))+f("Status",s.status)+
+   "</div><div class=bar><div id=barcode aria-hidden=true></div><p class=hint
+</main>
+<footer><div class="wrap">Prairie Air is a fictional airline used for testing. No real flights, bookings or passengers.</div></footer>
+</body></html>

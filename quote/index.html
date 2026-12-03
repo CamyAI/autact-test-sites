@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Quote request - Ashgrove Furniture</title>
+<link rel="stylesheet" href="../site.css"></head><body>
+<div class="banner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="in"><a class="brand" href="index.html">Ashgrove Furniture</a><nav aria-label="Main"><a href="index.html">Contact</a></nav></div></header>
+<main>
+<h1>Request a quote</h1><p>Tell us what you need. We reply within two business days.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<form id="f" method="post" action="#">
+<label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel">
+<label for="company">Company</label><input id="company" name="company">
+<label for="product">Product</label><select id="product" name="product"><option>Task chair</option><option>Stacking chair</option><option>Conference chair</option><option>Desk</option></select>
+<label for="qty">Quantity</label><input id="qty" name="quantity" type="number" min="1" value="1">
+<label for="needby">Needed by</label><input id="needby" name="needed_by" type="date">
+<label for="msg">Message</label><textarea id="msg" name="message" rows="5"></textarea>
+<button type="submit">Send</button></form>
+</main>
+<footer>Fictional business. No orders, payments or messages are real.</footer>
+<script src="../autact-record.js"></script><script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var s=document.getElementById('status');
+if(window.record)record('quote','send');s.className='note err';s.textContent='Sending is turned off on this test site. Your message was not sent.'});</script>
+</body></html>

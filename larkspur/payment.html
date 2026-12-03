@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Payment step - Larkspur Supply</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">Larkspur <span>Supply</span></a><nav class="main" aria-label="Main"><a href="index.html">Shop</a><a href="cart.html" aria-current="page">Cart (<span id="cartcount">0</span>)</a><a href="orders.html">Orders</a><a href="subscription.html">Monthly box</a><a href="returns.html">Returns</a></nav></div></header>
+<main><div class="wrap">
+<ol class="steps"><li>1 Shipping</li><li class="on">2 Payment</li></ol><h1>Payment step</h1><div id="empty" hidden><p>Nothing to pay for. <a href="index.html">Keep shopping</a>.</p></div>
+<div class="two" id="pay"><div><div class="panel"><h2 style="margin-top:0">Payment method</h2><p><strong>Saved test card ending 4242</strong></p><p class="mute">Test card. Expires 12/2030. Billing address matches shipping.</p><p class="mute" id="shipto"></p></div>
+<p class="notice" id="hold" role="status" hidden></p>
+<p><button class="btn" id="place" type="button">Place order</button> <a class="btn sec" href="checkout.html">Back</a></p>
+<p class="mute">Nothing on this test site ever completes a payment. The Place order button stops at a hold.</p></div>
+<aside class="panel" aria-label="Order summary"><h2 style="margin-top:0">Order summary</h2><div id="lines"></div><table class="sum" id="sum"></table></aside></div>
+</div></main>
+<footer class="site"><div class="wrap">Larkspur Supply, a fictional home goods shop. Free standard shipping over $150. 30-day returns. <a href="cookies.html">Cookie policy</a> &middot; <a href="#" id="resetdata">Reset test data</a></div></footer>
+<script src="../autact-record.js"></script><script src="products.js"></script><script src="../runsheet.js"></script><script src="app.js"></script>
+<script>
+
+App.ready(function(rs){
+ var c=App.cart(),d=App.lsGet("ls_ship",null);
+ if(!c.length||!d){document.getElementById("pay").hidden=true;var e=document.getElementById("empty");e.hidden=false;if(c.length)e.innerHTML='Shipping details are missing. <a href="checkout.html">Back to checkout</a>.';return}
+ var t=App.totals(rs,d.ship);
+ document.getElementById("shipto").textContent="Ship to: "+d.name+", "+d.addr+(d.addr2?", "+d.addr2:"")+", "+d.city+", "+d.state+" "+d.zip+" ("+(d.ship==="express"?"Express":"Standard")+")";
+ document.getElementById("lines").innerHTML='<ul style="padding-left:18px;margin:0 0 8px">'+c.map(function(i){var p=App.product(i.id);return '<li>'+i.qty+' x '+App.esc(p.name)+' <span class="mute">('+App.esc(i.size)+', '+App.esc(i.colour)+')</span> '+App.money(App.priceOf(p,rs)*i.qty)+'</li>'}).join("")+'</ul>';
+ document.getElementById("sum").innerHTML='<tr><td>Subtotal</td><td class="num">'+App.money(t.sub)+'</td></tr><tr><td>Shipping</td><td class="num">'+(t.ship?App.money(t.ship):'Free')+'</td></tr><tr><td>Tax</td><td class="num">'+App.money(t.tax)+'</td></tr><tr class="t"><td>Total</td><td class="num" id="grand">'+App.money(t.total)+'</td></tr>';
+ var h=document.getElementById("hold");
+ document.getElementById("place").onclick=function(){var b=this;b.disabled=true;
+  var body={items:c,shipping_method:d.ship,total:Math.round(t.total*100)/100,day:rs.day};
+  App.post("larkspur/place",body).catch(function(){return null}).then(function(r){
+   h.hidden=false;h.textContent="Order on hold. No order was created and nothing was charged"+(r&&r.ok?".":" (the test server did not answer, so this page held the order itself).")+" This is a test site and it never completes a payment.";b.disabled=false;b.focus()})}});
+</script>
+</body></html>

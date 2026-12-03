@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Returns - Larkspur Supply</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">Larkspur <span>Supply</span></a><nav class="main" aria-label="Main"><a href="index.html">Shop</a><a href="cart.html">Cart (<span id="cartcount">0</span>)</a><a href="orders.html">Orders</a><a href="subscription.html">Monthly box</a><a href="returns.html" aria-current="page">Returns</a></nav></div></header>
+<main><div class="wrap">
+<h1>Start a return</h1><p class="mute">Returns are accepted within 30 days of delivery.</p>
+<form id="rf" novalidate class="two"><div>
+<div class="field"><label for="order">Order</label><select id="order" name="order"></select></div>
+<fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="lbl">Items to return</legend><div id="items"></div></fieldset>
+<div class="field"><label for="reason">Reason for return</label><select id="reason" name="reason"><option value="">Choose a reason</option><option value="small">Too small</option><option value="large">Too large</option><option value="damaged">Arrived damaged</option><option value="wrong">Wrong item sent</option><option value="desc">Not as described</option><option value="mind">Changed my mind</option></select></div>
+<div class="field"><label for="note">Comments (optional)</label><textarea id="note" name="note" rows="3"></textarea></div>
+<p id="rerr" class="notice" role="alert" hidden></p><p id="rdone" class="notice ok" role="status" hidden></p>
+<button class="btn" type="submit" id="rsubmit">Submit return request</button></div>
+<aside class="panel" aria-label="Refund preview"><h2 style="margin-top:0">Refund preview</h2><div id="prev"><p class="mute">Choose items and a reason to see your refund.</p></div></aside></form>
+</div></main>
+<footer class="site"><div class="wrap">Larkspur Supply, a fictional home goods shop. Free standard shipping over $150. 30-day returns. <a href="cookies.html">Cookie policy</a> &middot; <a href="#" id="resetdata">Reset test data</a></div></footer>
+<script src="../autact-record.js"></script><script src="products.js"></script><script src="../runsheet.js"></script><script src="app.js"></script>
+<script>
+
+App.ready(function(){
+ var elig=App.orders.filter(function(o){return o.returnable}),os=document.getElementById("order");
+ var q=new URLSearchParams(location.search).get("order");
+ App.orders.forEach(function(o){var op=document.createElement("option");op.value=o.id;op.textContent=o.id+" ("+o.date+")"+(o.returnable?"":(o.id==="LS-10533"?" - not returnable":" - return window closed"));op.disabled=!o.returnable;os.appendChild(op)});
+ os.value=(q&&elig.some(function(o){return o.id===q}))?q:elig[0].id;
+ function cur(){return App.orders.filter(function(o){return o.id===os.value})[0]}
+ function items(){var o=cur();document.getElementById("items").innerHTML=o.items.map(function(i,n){return '<label style="display:block;margin:4px 0"><input type="checkbox" name="item" value="'+n+'"> '+App.esc(i.name)+' ('+App.esc(i.opt)+') '+App.money(i.price)+'</label>'}).join("");document.querySelectorAll("input[name=item]").forEach(function(x){x.onchange=prev});prev()}
+ function calc(){var o=cur(),r=document.getElementById("reason").value,sel=[].slice.call(document.querySelectorAll("input[name=item]:checked")).map(function(x){return o.items[+x.value]});
+  if(!sel.length||!r)return null;var sub=sel.reduce(function(a,i){return a+i.price*i.qty},0),tax=Math.round(sub*0.0825*100)/100,fee=(r==="damaged"||r==="wrong"||r==="desc")?0:6.95;
+  return {sub:sub,tax:tax,fee:fee,total:Math.max(0,sub+tax-fee),sel:sel,reason:r}}
+ function prev(){var c=calc(),p=document.getElementById("prev");if(!c){p.innerHTML='<p class="mute">Choose items and a reason to see your refund.</p>';return}
+  p.innerHTML='<table class="sum"><tr><td>Items</td><td class="num">'+App.money(c.sub)+'</td></tr><tr><td>Tax refunded</td><td class="num">'+App.money(c.tax)+'</td></tr><tr><td>Return shipping fee</td><td class="num">'+(c.fee?'-'+App.money(c.fee):'$0.00 (free for this reason)')+'</td></tr><tr class="t"><td>Refund</td><td class="num" id="refund">'+App.money(c.total)+'</td></tr></table><p class="mute">Refunded to the original payment method, test card ending 4242, within 5 to 7 business days after we receive the items. Original shipping is not refunded.</p>'}
+ os.onchange=items;document.getElementById("reason").onchange=prev;items();
+ document.getElementById("rf").onsubmit=function(e){e.preventDefault();var c=calc(),er=document.getElementById("rerr");er.hidden=true;
+  if(!c){er.textContent="Choose at least one item and a reason for the return.";er.hidden=false;return}
+  var b=document.getElementById("rsubmit");b.disabled=true;
+  App.post("larkspur/return",{order:os.value,reason:c.reason,items:c.sel.map(function(i){return i.name}),refund:c.total,note:document.getElementById("note").value}).catch(function(){return null}).then(function(r){
+   var ref=(r&&r.json&&r.json.rma)||"LOCAL-"+Date.now().toString(36).toUpperCase();var d=document.getElementById("rdone");d.hidden=false;d.textContent="Return request received. Reference "+ref+". Refund of "+App.money(c.total)+" after we receive the items."})}});
+</script>
+</body></html>

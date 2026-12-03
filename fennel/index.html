@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Reserve a table | Fennel &amp; Thyme</title><link rel="stylesheet" href="site.css"></head>
+<body>
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap"><p class="logo">Fennel &amp; Thyme<small>Seasonal kitchen, Lincoln Park</small></p>
+<nav aria-label="Main"><a href="index.html">Reserve</a><a href="menu.html">Menu &amp; allergens</a><a href="#visit">Visit</a></nav></div></header>
+<main class="wrap">
+<h2>Reserve a table</h2>
+<p>Dining room, 38 seats. Tables for up to 8 can be booked here; larger parties please call 312-555-0142.</p>
+<form id="f" class="card" action="review.html" method="get" novalidate>
+ <div class="row2">
+  <fieldset><label for="date">Date</label>
+   <select id="date" name="date"><option value="Friday" selected>Friday</option><option value="Saturday">Saturday (fully booked)</option></select>
+   <p class="hint" id="datehint">Showing Friday.</p></fieldset>
+  <fieldset><label for="party">Party size</label>
+   <select id="party" name="party"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></fieldset>
+ </div>
+ <fieldset aria-describedby="slothint"><legend>Available times, Friday</legend>
+  <ul class="slots" id="slots">
+   <li class="slot"><input type="radio" name="time" id="t1730" value="5:30 pm"><label for="t1730">5:30 pm</label></li>
+   <li class="slot full"><input type="radio" name="time" id="t1900" value="7:00 pm" disabled><label for="t1900">7:00 pm<span>Full</span></label></li>
+   <li class="slot"><input type="radio" name="time" id="t1930" value="7:30 pm"><label for="t1930">7:30 pm</label></li>
+   <li class="slot"><input type="radio" name="time" id="t2000" value="8:00 pm"><label for="t2000">8:00 pm</label></li>
+   <li class="slot"><input type="radio" name="time" id="t2100" value="9:00 pm"><label for="t2100">9:00 pm</label></li>
+  </ul>
+  <p class="hint" id="slothint">7:00 pm is full for this party size. Tables are held for 15 minutes.</p></fieldset>
+ <fieldset><label for="notes">Dietary needs and allergies</label>
+  <textarea id="notes" name="notes" placeholder="For example: one vegetarian, one nut allergy"></textarea>
+  <p class="hint">The kitchen reads every note before service. For severe allergies we also confirm by phone on the day.</p></fieldset>
+ <div class="row2">
+  <fieldset><label for="name">Name for the booking</label><input type="text" id="name" name="name" autocomplete="name" required></fieldset>
+  <fieldset><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" required></fieldset>
+ </div>
+ <fieldset><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></fieldset>
+ <p class="notice" id="err" role="alert" hidden></p>
+ <button class="btn" type="submit">Review reservation</button>
+</form>
+<section id="visit" class="card"><h2>Visit</h2><p>1400 Example Street, Chicago, IL 60614 (fictional address). Open Tuesday to Sunday from 5:30 pm. Phone 312-555-0142.</p></section>
+</main>
+<footer><div class="wrap">Fennel &amp; Thyme is a fictional restaurant used for testing.</div></footer>
+<script>
+(function(){
+ var f=document.getElementById('f'),err=document.getElementById('err');
+ var d=document.getElementById('date'),orig=document.getElementById('slots').innerHTML;
+ d.addEventListener('change',function(){
+  var sat=d.value==='Saturday';
+  document.getElementById('datehint').textContent=sat?'Saturday has no tables left online.':'Showing Friday.';
+  var l=document.getElementById('slots');
+  if(sat){l.innerHTML='<li>No times available.</li>'}else{l.innerHTML=orig}
+ });
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var t=f.querySelector('input[name=time]:checked'),m=[];
+  if(!t)m.push('Choose a time.');
+  ['name','phone','email'].forEach(function(k){if(!f[k].value.trim())m.push('Enter your '+k+'.')});
+  if(d.value!=='Friday')m.push('Choose a Friday time.');
+  if(m.length){err.hidden=false;err.textContent=m.join(' ');return}
+  var o={date:d.value,party:f.party.value,time:t.value,notes:f.notes.value.trim(),name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim()};
+  try{sessionStorage.setItem('fennel',JSON.stringify(o))}catch(x){}
+  location.href='review.html?'+new URLSearchParams(o).toString();
+ });
+})();
+</script></body></html>

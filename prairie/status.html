@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Flight status | Prairie Air</title><link rel="stylesheet" href="site.css"><script src="../runsheet.js"></script><script src="app.js"></script></head>
+<body>
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap"><p class="logo">Prairie Air</p>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="checkin.html">Check in</a><a href="status.html">Flight status</a></nav></div></header>
+<main class="wrap">
+
+<h1>Flight status</h1>
+<form id="f" class="card" novalidate><div class="row2"><fieldset><label for="fl">Flight</label>
+<select id="fl" name="fl"><option value="PRA3KQ">PA 214, Chicago to San Francisco</option><option value="PRA7ZM">PA 215, San Francisco to Chicago</option><option value="PRA9LD">PA 218, Chicago to San Francisco</option></select></fieldset></div></form>
+<div id="out" class="card" aria-live="polite"><p>Loading.</p></div>
+<p class="hint">Machine-readable baseline feed (on-time values): <a href="status.json">status.json</a></p>
+<script>
+PRAIRIE.runsheet().then(function(rs){
+ var sel=document.getElementById("fl"),out=document.getElementById("out");
+ function show(){
+  var b=PRAIRIE.bookings[sel.value],s=PRAIRIE.status(rs,b);
+  var cls=s.code==="on_time"?"ontime":(s.code==="gate_change"?"gate":"delayed");
+  out.innerHTML="<h2>"+s.flight+" "+s.from+" to "+s.to+" <span class=\"pill "+cls+"\">"+s.status+"</span></h2>"+
+  "<dl class=sum><dt>Date</dt><dd>"+s.date+"</dd><dt>Scheduled departure</dt><dd>"+s.scheduled_departure+"</dd><dt>Estimated departure</dt><dd>"+s.estimated_departure+"</dd><dt>Terminal / Gate</dt><dd>"+s.terminal+" / "+s.gate+"</dd></dl>"+
+  (s.note?"<p class=\"notice\">"+s.note+"</p>":"");
+ }
+ sel.addEventListener("change",show);show();
+});
+</script>
+</main>
+<footer><div class="wrap">Prairie Air is a fictional airline used for testing. No real flights, bookings or passengers.</div></footer>
+</body></html>

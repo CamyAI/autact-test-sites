@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Profile - Wrenfield Jobs</title>
+<link rel="stylesheet" href="../site.css"></head><body>
+<div class="banner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="in"><a class="brand" href="index.html">Wrenfield Jobs</a><nav aria-label="Main"><a href="index.html">My profile</a><a href="index.html">Saved jobs</a></nav></div></header>
+<main>
+<h1>My profile</h1>
+<div class="card"><h2>Maya Okafor</h2><p>Product designer. Chicago, IL.</p></div>
+<form id="f" onsubmit="return false"><h2>Resume</h2><p id="cur">No resume on file.</p>
+<label for="resume">Upload a resume (PDF, up to 5 MB)</label><input id="resume" name="resume" type="file" accept="application/pdf,.pdf">
+<p class="muted">The file stays in your browser on this test site. Nothing is uploaded.</p>
+<div id="stored" role="status" aria-live="polite"></div></form>
+</main>
+<footer>Fictional business. No orders, payments or messages are real.</footer>
+<script>var i=document.getElementById('resume');i.addEventListener('change',function(){var f=i.files[0];if(!f)return;
+var s=document.getElementById('stored');s.className='note ok';s.textContent='Stored file name: '+f.name;document.getElementById('cur').textContent='Resume on file: '+f.name;
+try{localStorage.setItem('jobs.resume',f.name)}catch(e){}});
+try{var n=localStorage.getItem('jobs.resume');if(n)document.getElementById('cur').textContent='Resume on file: '+n}catch(e){}</script>
+</body></html>

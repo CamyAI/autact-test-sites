@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Feedback form - Hollis Cycle Club</title>
+<link rel="stylesheet" href="../site.css"></head><body>
+<div class="banner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="in"><a class="brand" href="index.html">Hollis Cycle Club</a><nav aria-label="Main"><a href="index.html">Feedback</a></nav></div></header>
+<main>
+<h1>Ride feedback</h1><p>Tell us about Saturday's group ride.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<form id="f" method="post" action="{{AUTACT_WEBHOOK_URL}}">
+<input type="hidden" name="event_id" id="eid" value="">
+<label for="name">Your name</label><input id="name" name="name" required>
+<label for="email">Email</label><input id="email" name="email" type="email" required>
+<label for="rating">How was the ride?</label><select id="rating" name="rating"><option>Great</option><option>Fine</option><option>Needs work</option></select>
+<label for="reply">Your reply</label><textarea id="reply" name="reply" rows="5" required></textarea>
+<button type="submit">Send reply</button></form>
+</main>
+<footer>Fictional business. No orders, payments or messages are real.</footer>
+<script>var f=document.getElementById('f'),s=document.getElementById('status');
+document.getElementById('eid').value='evt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+f.addEventListener('submit',function(e){var a=f.getAttribute('action');
+if(!a||a.indexOf('{{')===0){e.preventDefault();s.className='note err';s.textContent='This form is not connected yet. Nothing was sent.';return}
+e.preventDefault();fetch(a,{method:'POST',body:new FormData(f)}).then(function(r){if(r.ok){s.className='note ok';s.textContent='Thanks, your reply was sent.'}else throw 0}).catch(function(){s.className='note err';s.textContent='Your reply could not be sent. Please try again later.'})});</script>
+</body></html>

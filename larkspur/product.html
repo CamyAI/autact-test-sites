@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Product - Larkspur Supply</title>
+<link rel="stylesheet" href="style.css"></head>
+<body data-popup="1">
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">Larkspur <span>Supply</span></a><nav class="main" aria-label="Main"><a href="index.html" aria-current="page">Shop</a><a href="cart.html">Cart (<span id="cartcount">0</span>)</a><a href="orders.html">Orders</a><a href="subscription.html">Monthly box</a><a href="returns.html">Returns</a></nav></div></header>
+<main><div class="wrap">
+<p><a href="index.html">&larr; All products</a></p><div id="pd" class="two"><p>Loading...</p></div>
+</div></main>
+<footer class="site"><div class="wrap">Larkspur Supply, a fictional home goods shop. Free standard shipping over $150. 30-day returns. <a href="cookies.html">Cookie policy</a> &middot; <a href="#" id="resetdata">Reset test data</a></div></footer>
+<script src="../autact-record.js"></script><script src="products.js"></script><script src="../runsheet.js"></script><script src="app.js"></script>
+<script>
+
+App.ready(function(rs){
+ var id=new URLSearchParams(location.search).get("id"),p=App.product(id),box=document.getElementById("pd");
+ if(!p){box.innerHTML='<div><h1>Product not found</h1><p>Try the <a href="index.html">catalogue</a>.</p></div>';document.title="Not found - Larkspur Supply";return}
+ document.title=p.name+" - Larkspur Supply";
+ var pr=App.priceOf(p,rs),st=App.stockOf(p,rs),ins=App.inStock(p,rs);
+ var pp=pr<p.price?'<span class="was">'+App.money(p.price)+'</span><span class="now">'+App.money(pr)+'</span>':App.money(pr);
+ function opts(a){return a.map(function(x){return '<option>'+App.esc(x)+'</option>'}).join("")}
+ box.innerHTML='<div class="swatch card" style="background:hsl('+p.hue+',30%,86%);font-size:96px" aria-hidden="true">'+App.esc(p.name.charAt(0))+'</div><div><h1>'+App.esc(p.name)+'</h1><p class="price" style="font-size:24px" id="pprice" data-price="'+pr+'">'+pp+'</p><p>'+App.esc(p.desc)+'</p><p class="mute">Category: '+App.esc(p.cat)+'. Item code: '+p.id+'.</p>'+
+ '<p id="stock" role="status"><strong>'+(ins?(st!=null&&st<=5?'Only '+st+' left':'In stock'):'Out of stock')+'</strong></p>'+
+ '<form id="af" novalidate><div class="field"><label for="size">Size</label><select id="size" name="size">'+opts(p.sizes)+'</select></div><div class="field"><label for="colour">Colour</label><select id="colour" name="colour">'+opts(p.colours)+'</select></div><div class="field"><label for="qty">Quantity</label><input id="qty" name="qty" type="number" min="1" max="10" value="1" style="width:90px"></div><button class="btn" type="submit"'+(ins?'':' disabled')+'>Add to cart</button> <span id="added" role="status" class="mute"></span></form></div>';
+ var j=document.createElement("script");j.type="application/ld+json";j.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product",name:p.name,sku:p.id,offers:{"@type":"Offer",price:pr.toFixed(2),priceCurrency:"USD",availability:ins?"https://schema.org/InStock":"https://schema.org/OutOfStock"}});document.head.appendChild(j);
+ document.getElementById("af").onsubmit=function(e){e.preventDefault();var q=parseInt(document.getElementById("qty").value,10);if(!(q>=1&&q<=10)){document.getElementById("added").textContent="Choose a quantity from 1 to 10.";return}
+  App.addToCart(p.id,document.getElementById("size").value,document.getElementById("colour").value,q);document.getElementById("added").innerHTML='Added to your cart. <a href="cart.html">View cart</a>'}});
+</script>
+</body></html>

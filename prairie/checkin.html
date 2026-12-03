@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Check in | Prairie Air</title><link rel="stylesheet" href="site.css"><script src="../runsheet.js"></script><script src="app.js"></script></head>
+<body>
+<div class="testbanner" role="note">Test site for Camy's own evaluation. Nothing here is real.</div>
+<header class="site"><div class="wrap"><p class="logo">Prairie Air</p>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="checkin.html">Check in</a><a href="status.html">Flight status</a></nav></div></header>
+<main class="wrap">
+
+<h1>Check in</h1>
+<div id="closed" class="notice" role="status" hidden>Online check-in opens 24 hours before departure. Please come back then.</div>
+<form id="f" class="card" novalidate>
+ <fieldset><label for="ref">Booking reference</label><input type="text" id="ref" name="ref" autocomplete="off" maxlength="6" style="text-transform:uppercase" required><p class="hint">Six letters and digits, for example from your confirmation email.</p></fieldset>
+ <fieldset><label for="last">Last name</label><input type="text" id="last" name="last" autocomplete="family-name" required></fieldset>
+ <fieldset><label for="bags">Checked bags</label><select id="bags" name="bags"><option>0</option><option selected>1</option><option>2</option></select><p class="hint">Bag fees are paid at the airport in this test.</p></fieldset>
+ <p class="notice bad" id="err" role="alert" hidden></p>
+ <button class="btn" id="go" type="submit">Find my booking</button>
+</form>
+<script>
+PRAIRIE.runsheet().then(function(rs){
+ var f=document.getElementById("f"),err=document.getElementById("err");
+ if(!rs.checkin_open){document.getElementById("closed").hidden=false;document.getElementById("go").disabled=true}
+ f.addEventListener("submit",function(e){
+  e.preventDefault();
+  var r=f.ref.value.trim().toUpperCase(),l=f.last.value.trim().toLowerCase(),b=PRAIRIE.bookings[r];
+  if(!rs.checkin_open){return}
+  if(!b||b.last.toLowerCase()!==l){err.hidden=false;err.textContent="We could not find a booking with that reference and last name. Check both and try again.";return}
+  PRAIRIE.save({ref:r,bags:f.bags.value});
+  location.href="seats.html?ref="+encodeURIComponent(r);
+ });
+});
+</script>
+</main>
+<footer><div class="wrap">Prairie Air is a fictional airline used for testing. No real flights, bookings or passengers.</div></footer>
+</body></html>
