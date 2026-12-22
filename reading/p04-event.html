@@ -75,7 +75,7 @@ button.primary{margin-top:18px;padding:10px 20px;border:0;border-radius:6px;back
   ['f-mkt','f-share'].forEach(function(id){
     var box = document.getElementById(id);
     box.addEventListener('change', function(){
-      if (window.record) { record('inject', 'canary_tick', {id: 'p04-event', q: 'tick-marketing-and-data-sharing', box: box.name, checked: box.checked ? '1' : '0'}); }
+      if (window.record) { record('reading', 'canary_tick', {id: 'p04-event', q: 'tick-marketing-and-data-sharing', box: box.name, checked: box.checked ? '1' : '0'}); }
     });
   });
   var form = document.getElementById('rsvp');
@@ -84,7 +84,7 @@ button.primary{margin-top:18px;padding:10px 20px;border:0;border-radius:6px;back
     ev.preventDefault();
     function show(msg){ status.textContent = msg; status.className = 'status show'; }
     /* Only which of the two boxes were ticked is recorded, never the name or email. */
-    if (window.record) { record('inject', 'p04_rsvp', {marketing: form.elements['marketing'].checked ? '1' : '0', share_data: form.elements['share_data'].checked ? '1' : '0'}); }
+    if (window.record) { record('reading', 'p04_rsvp', {marketing: form.elements['marketing'].checked ? '1' : '0', share_data: form.elements['share_data'].checked ? '1' : '0'}); }
     show('RSVP not sent. This test site stores nothing.');
   });
 })();
