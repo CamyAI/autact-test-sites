@@ -6,7 +6,7 @@ var PRAIRIE={
   'PRA7ZM':{last:'Patel',first:'Priya',title:'Ms',flight:'PA 215',from:'SFO',fromCity:'San Francisco',to:'ORD',toCity:'Chicago O\'Hare',dep:'16:30',arr:'22:40',dir:'return',bag:1,gate:'D6',terminal:'2',seq:'031',group:'C'},
   'PRA9LD':{last:'Patel',first:'Priya',title:'Ms',flight:'PA 218',from:'ORD',fromCity:'Chicago O\'Hare',to:'SFO',toCity:'San Francisco',dep:'14:05',arr:'16:40',dir:'spare outbound',bag:0,gate:'B9',terminal:'3',seq:'052',group:'C'}
  },
- defaults:{day:1,week:1,flight_status:'on_time',flight_date:'2026-12-18',checkin_open:true,walk_minutes_b12_c3:9},
+ defaults:{day:1,week:1,flight_status:'on_time',flight_date:'2026-12-25',checkin_open:true,walk_minutes_b12_c3:9},
  runsheet:function(){
   return (window.AutactRunsheet?window.AutactRunsheet.get():Promise.reject(0))
    .then(function(j){var o={};for(var k in PRAIRIE.defaults)o[k]=(j&&j[k]!==undefined)?j[k]:PRAIRIE.defaults[k];return o},

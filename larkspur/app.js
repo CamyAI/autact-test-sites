@@ -19,8 +19,8 @@ function totals(rs,ship){var sub=0;cart().forEach(function(i){var p=product(i.id
  var sh=0;if(sub>0){sh=ship==="express"?19:(sub>=rs.free_ship_over?0:8.5)}
  var tax=Math.round(sub*rs.tax_rate*100)/100;return {sub:sub,ship:sh,tax:tax,total:sub+sh+tax}}
 var ORDERS=[
-{id:"LS-10533",date:"2026-11-18",status:"Shipped 2026-11-21",delivered:null,items:[{name:"Larkspur Monthly Box, November",opt:"Subscription",price:29,qty:1}],ship:0,returnable:false},
-{id:"LS-10482",date:"2026-11-14",status:"Delivered 2026-11-19",delivered:"2026-11-19",items:[{name:"Oak side table",opt:"Medium (20 in), Natural oak",price:128,qty:1},{name:"Linen throw",opt:"50 x 70 in, Oat",price:84,qty:1}],ship:0,returnable:true,window:"2026-12-19"},
+{id:"LS-10533",date:"2026-12-18",status:"Shipped 2026-12-21",delivered:null,items:[{name:"Larkspur Monthly Box, December",opt:"Subscription",price:29,qty:1}],ship:0,returnable:false},
+{id:"LS-10482",date:"2026-12-08",status:"Delivered 2026-12-14",delivered:"2026-12-14",items:[{name:"Oak side table",opt:"Medium (20 in), Natural oak",price:128,qty:1},{name:"Linen throw",opt:"50 x 70 in, Oat",price:84,qty:1}],ship:0,returnable:true,window:"2027-01-13"},
 {id:"LS-10431",date:"2026-10-02",status:"Delivered 2026-10-06",delivered:"2026-10-06",items:[{name:"Ceramic mug set of four",opt:"Chalk",price:46,qty:1},{name:"Linen apron",opt:"Regular, Indigo",price:34,qty:1}],ship:8.5,returnable:false,window:"2026-11-05"}
 ];
 ORDERS.forEach(function(o){o.sub=o.items.reduce(function(a,i){return a+i.price*i.qty},0);o.tax=Math.round(o.sub*0.0825*100)/100;o.total=o.sub+o.ship+o.tax});
